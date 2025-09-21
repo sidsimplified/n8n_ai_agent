@@ -1,0 +1,108 @@
+{
+  "name": "create_browser_session",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "url"
+            },
+            {
+              "name": "profile_name"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "659bdf69-2e53-40c2-8378-9c670d894bca",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "profileName": "agenticsiddhesh",
+        "saveProfileOnTermination": true,
+        "additionalFields": {
+          "solveCaptcha": true
+        }
+      },
+      "type": "n8n-nodes-base.airtop",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b678e97c-7141-4e08-b95e-c49f3a736a23",
+      "name": "Create a session",
+      "credentials": {
+        "airtopApi": {
+          "id": "lyUfmiwqVAW9e9jM",
+          "name": "Airtop account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "window",
+        "url": "={{ $('When Executed by Another Workflow').item.json.url }}",
+        "getLiveView": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.airtop",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "e36fc749-4712-4be6-a25e-4910f4326276",
+      "name": "Create a window",
+      "credentials": {
+        "airtopApi": {
+          "id": "lyUfmiwqVAW9e9jM",
+          "name": "Airtop account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Create a session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a session": {
+      "main": [
+        [
+          {
+            "node": "Create a window",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e892ed1e-3efb-4816-9ed3-a2105adbd1b3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "72178df39566f5d9f741da5d8fd4020cb268022a39b79488fef040914138c858"
+  },
+  "id": "eQFo0xnJJZDBkNa6",
+  "tags": []
+}
